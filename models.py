@@ -3,10 +3,16 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 from enum import Enum
 
+
 # can be extended for more speaker types and numbers
 class SpeakerType(str, Enum):
-    Patient = "Patient",
-    Receptionist = "Receptionist",
+    Patient = "Patient"
+    Receptionist = "Receptionist"
+
+
+class DialogueTag(str, Enum):
+    PatientInfo = "PatientInfo"
+    FamilyHistory = "FamilyHistory"
 
 
 class DialogueTurn(BaseModel):
@@ -16,6 +22,7 @@ class DialogueTurn(BaseModel):
         description="Who is speaking in this turn. Receptionist or Patient."
     )
     text: str = Field(description="The verbatim text spoken in this turn.")
+    dialogue_tag: DialogueTag = Field(description="The dialogue tag spoken in this turn.")
 
 
 class DiarizedConversation(BaseModel):
@@ -24,6 +31,11 @@ class DiarizedConversation(BaseModel):
     turns: List[DialogueTurn] = Field(
         description="Ordered list of speaker-labeled dialogue turns."
     )
+
+
+class FamilyHistory(BaseModel):
+    relationship: str = Field(description="The relationship between the speaker and the family member.")
+    cancer_type: str = Field(description="The type of cancer that the family member experienced.")
 
 
 class PatientInfo(BaseModel):
@@ -51,4 +63,7 @@ class PatientInfo(BaseModel):
     )
     preferred_appointment_time: Optional[str] = Field(
         None, description="Any preferred date/time for the appointment, if mentioned."
+    )
+    family_history: Optional[List[FamilyHistory]] = Field(
+        default_factory=list, description="A list of all family histories associated with this conversation."
     )

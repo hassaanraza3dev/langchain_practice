@@ -45,7 +45,7 @@ def run_pipeline(raw_dialogue: str):
         return None, None
 
     for turn in diarized.turns:
-        print(f"  [{turn.speaker}] {turn.text}")
+        print(f"  [{turn.speaker}] {turn.text} [{turn.dialogue_tag}]")
 
     print("\n" + "=" * 70)
     print("STEP 2: Structured patient-info extraction")
@@ -91,7 +91,7 @@ def main():
     load_dotenv()
 
     try:
-        raw_dialogue = load_dialogue(index = 1)
+        raw_dialogue = load_dialogue(index = 3)
     except (IndexError, FileNotFoundError) as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)

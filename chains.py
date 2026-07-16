@@ -14,8 +14,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
 
-from models import DiarizedConversation, PatientInfo, SpeakerType
-
+from models import DiarizedConversation, PatientInfo, SpeakerType, DialogueTag
 
 SUPPORTED_PROVIDERS = ("gemini", "groq", "grok", "ollama", "openai")
 
@@ -84,6 +83,7 @@ def _with_structured_output(llm: BaseChatModel, schema):
 # ---------------------------------------------------------------------------
 
 speaker_types = ", ".join(f"'{member.value}'" for member in SpeakerType)
+dialogue_types = ", ".join(f"'{member.value}'" for member in DialogueTag)
 
 DIARIZATION_SYSTEM_PROMPT = f"""You are an expert conversation diarization system.
 
@@ -91,8 +91,9 @@ You will be given a raw transcript of a front-desk phone call in a medical
 setting, with no speaker labels.
 
 Split the transcript into ordered turns and label each turn with the correct
-speaker: {speaker_types}. Preserve each turn's original
-wording as closely as possible - do not summarize, merge, or paraphrase."""
+speaker: {speaker_types} and dialogue types: {dialogue_types}. By default,
+select PatientInfo as the default dialogue tag if ambigous. Preserve each turn's 
+original wording as closely as possible - do not summarize, merge, or paraphrase."""
 
 diarization_prompt = ChatPromptTemplate.from_messages(
     [
@@ -110,7 +111,7 @@ diarization_chain = diarization_prompt | diarization_llm
 # ---------------------------------------------------------------------------
 
 EXTRACTION_SYSTEM_PROMPT = """You are a medical intake assistant. You will be
-given a speaker-labeled transcript between a Receptionist and a Patient.
+given a speaker and dialogue type labelled transcript between a Receptionist and a Patient.
 Extract the patient's personal/intake details into the requested structured
 format.
 
@@ -136,7 +137,7 @@ extraction_chain = extraction_prompt | extraction_llm
 def format_diarized_conversation(diarized: DiarizedConversation) -> dict:
     """Convert a DiarizedConversation into the input dict the extraction
     prompt expects."""
-    lines = [f"{turn.speaker.value}: {turn.text}" for turn in diarized.turns]
+    lines = [f"{turn.speaker.value}: {turn.text} ({turn.dialogue_tag.value})" for turn in diarized.turns]
     return {"conversation": "\n".join(lines)}
 
 
