@@ -16,10 +16,6 @@ from langchain_core.runnables import RunnableLambda
 
 from models import DiarizedConversation, PatientInfo, SpeakerType
 
-# ---------------------------------------------------------------------------
-# Provider-agnostic LLM factory
-# ---------------------------------------------------------------------------
-# Set LLM_PROVIDER in your environment / .env file to pick a backend.
 
 SUPPORTED_PROVIDERS = ("gemini", "groq", "grok", "ollama", "openai")
 
