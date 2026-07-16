@@ -1,0 +1,17 @@
+[
+  {
+    "id": 0,
+    "label": "Headache walk-in",
+    "text": "Good morning, thank you for calling Sunrise Family Clinic, how can I help you today? Hi, I'd like to schedule an appointment, I've been having really bad headaches for about a week now. I'm sorry to hear that, let's get you booked in. Can I get your full name please? Sure, it's Michael Chen. And your date of birth? March 3rd, 1990. Great, and a phone number we can reach you at? 555-201-4477. Do you have an email address on file? Yes, michael.chen90@gmail.com. And what about insurance, do you have a provider? Yes, BlueCross BlueShield. Perfect. Is there someone we should contact in case of an emergency? You can put down my wife, Lisa Chen, her number is 555-201-9981. Great, and do you have a preferred time for the appointment? Mornings work best for me, maybe around 9am. Alright Michael, we have you down for a 9am slot to discuss your headaches, see you soon."
+  },
+  {
+    "id": 1,
+    "label": "New patient intake, back pain",
+    "text": "Front desk, this is Riverside Health, how may I assist you? Hi, I'm a new patient, I hurt my back moving furniture over the weekend and it's still really painful. Oh no, I'm sorry, let's get you set up. Could you give me your full name for our records? Amara Okafor. And your date of birth, Amara? June 14th, 1988. Thank you. What's the best phone number to reach you? 555-902-3311. Do you have a home address for us? Yes, 48 Willow Creek Lane, Apartment 3B. Do you currently have health insurance? I do, it's Aetna. Alright, and is there anything else about the reason for your visit? Just the lower back pain, it's been sharp when I bend over. Understood. Any preference on appointment timing? Afternoons are better for me, maybe around 2 or 3pm. We can do 2:30pm tomorrow, does that work? Yes, that works great, thank you."
+  },
+  {
+    "id": 2,
+    "label": "Follow-up appointment, allergy symptoms",
+    "text": "Hello, thanks for calling Maple Grove Pediatrics. Hi, I need to book a follow-up for my son, he's been sneezing a lot and has watery eyes for the past few days. I can help with that. Can I get the patient's full name? It's Ethan Ramirez. And Ethan's date of birth? September 21st, 2015. Thank you. What's a good contact number for you? 555-410-7765, that's my cell. Is there an email we can send the confirmation to? sofia.ramirez@outlook.com. Do you have insurance information for Ethan? Yes, it's Cigna. And who should we list as the emergency contact? Me, Sofia Ramirez, same number, 555-410-7765. Any preferred day or time for the follow-up? Anytime Thursday afternoon would be ideal. We have a 4pm opening Thursday, would that work? Yes, 4pm Thursday is perfect, thank you so much."
+  }
+]
