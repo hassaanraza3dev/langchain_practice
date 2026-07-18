@@ -113,7 +113,7 @@ diarization_chain = diarization_prompt | diarization_llm
 EXTRACTION_SYSTEM_PROMPT = """You are a medical intake assistant. You will be
 given a speaker and dialogue type labelled transcript between a Receptionist and a Patient.
 Extract the patient's personal/intake details into the requested structured
-format.
+format. For the family history, if the cancer type is missing, populate it with 'unknown'.
 
 Only use information the Patient states (or that the Receptionist repeats
 back to confirm). If a field is never mentioned, leave it null - never guess
